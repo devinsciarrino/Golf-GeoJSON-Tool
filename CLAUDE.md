@@ -18,6 +18,9 @@ node scripts/import-course.mjs "<Course Name>" <course_id> [--cap 60] [--radius 
 # Elevation grids for courses already in data/ (backfill / rebuild / bundle file for the app)
 node scripts/build-elevation.mjs <course_id> [...] | --all  [--upload] [--dry-run] [--out <dir>] [--no-verify]
 
+# Hand-drawn features → osm-export/<course_id>.geojson (OSM tags only) for manual upload via JOSM
+node scripts/export-for-osm.mjs <course_id> [...] | --all  [--out <dir>] [--no-check]
+
 # psql for Supabase introspection/verification (no client preinstalled)
 brew install libpq            # provides psql at $(brew --prefix)/opt/libpq/bin/psql
 export PATH="$(brew --prefix)/opt/libpq/bin:$PATH"
