@@ -114,7 +114,7 @@ async function overpass(q) {
 // Existing OSM areas in the bbox, as { tags, polys: [[outerRing], ...] }.
 async function osmAreas([w, s, e, n]) {
   const bb = `${s},${w},${n},${e}`;
-  const els = await overpass(`[out:json][timeout:90];(way[golf](${bb});rel[golf](${bb});way[natural~"^(water|sand)$"](${bb});rel[natural~"^(water|sand)$"](${bb}););out tags geom;`);
+  const els = await overpass(`[out:json][timeout:90];(way[golf](${bb});rel[golf](${bb});way[natural~"^(water|sand)$"](${bb});rel[natural~"^(water|sand)$"](${bb}););out body geom;`); // "body", not "tags": tags-only omits relation members
   const ring = geom => geom.map(p => [p.lon, p.lat]);
   const closed = r => r.length > 3 && r[0][0] === r[r.length - 1][0] && r[0][1] === r[r.length - 1][1];
   const out = [];
