@@ -2,6 +2,7 @@
 // Reusable course importer — step 2 of the new-course workflow (see CLAUDE.md).
 //
 //   node scripts/import-course.mjs "<Course Name>" <course_id> [--cap 60] [--radius 1500] [--no-push]
+//                                    [--nine <name>] [--geocode "<query>"]
 //   e.g. node scripts/import-course.mjs "Black Oak Golf Course" black_oak_auburn
 //
 // Geocodes via Nominatim, queries Overpass for golf features in the course area,
@@ -27,6 +28,8 @@ for (let i = 0; i < argv.length; i++) {
   if (argv[i] === '--no-push') flags.noPush = true;
   else if (argv[i] === '--cap') flags.cap = Number(argv[++i]);
   else if (argv[i] === '--radius') flags.radius = Number(argv[++i]);
+  else if (argv[i] === '--nine') flags.nine = argv[++i];
+  else if (argv[i] === '--geocode') flags.geocode = argv[++i];
   else pos.push(argv[i]);
 }
 const [courseName, courseId] = pos;
@@ -39,7 +42,7 @@ const CAP_M = flags.cap ?? 60;
 const RADIUS = flags.radius ?? 1500;
 
 // ---- geocode ----
-const geo = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(courseName)}&format=json&limit=8&countrycodes=us`, { headers: UA }).then(r => r.json());
+const geo = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(flags.geocode || courseName)}&format=json&limit=8&countrycodes=us`, { headers: UA }).then(r => r.json());
 const hit = geo.find(r => r.class === 'leisure' && r.type === 'golf_course') || geo.find(r => r.class === 'leisure') || geo[0];
 if (!hit) { console.error(`Could not geocode "${courseName}".`); process.exit(1); }
 const lat = parseFloat(hit.lat), lng = parseFloat(hit.lon);
@@ -90,12 +93,22 @@ const allHoleLines = elements
   .filter(e => e.tags?.golf === 'hole')
   .map(e => {
     const m = /^\s*(.*?)[\s#:-]*(\d+)\s*$/.exec(e.tags.ref || '');
-    return m && { prefix: norm(m[1]), ref: parseInt(m[2]), ln: e.geometry.map(p => [p.lon, p.lat]) };
+    return m && { prefix: norm(m[1]), ref: parseInt(m[2]), name: e.tags.name || '', ln: e.geometry.map(p => [p.lon, p.lat]) };
   })
   .filter(Boolean);
+// --nine <name>: a 27-hole facility tagged as three nines that each reuse refs 1-9 and are told
+// apart only by the line's name ("Pioneer 4"). Features are matched against ALL lines, then
+// anything nearest another nine's line is dropped, so a nine never steals its neighbour's greens.
+const nineOf = h => norm(h.name).split(' ')[0];
+if (flags.nine) {
+  const want = norm(flags.nine);
+  const mine = allHoleLines.filter(h => nineOf(h) === want);
+  if (!mine.length) { console.error(`--nine "${flags.nine}" matched no hole line names (have: ${[...new Set(allHoleLines.map(nineOf))].join(', ')})`); process.exit(1); }
+  console.log(`--nine ${flags.nine}: ${mine.length} of ${allHoleLines.length} hole lines`);
+}
 const nameWords = ` ${norm(courseName)} `;
 const ownPrefixed = allHoleLines.filter(h => h.prefix && nameWords.includes(` ${h.prefix} `));
-const holeLines = ownPrefixed.length ? ownPrefixed : allHoleLines.filter(h => !h.prefix);
+const holeLines = flags.nine ? allHoleLines : ownPrefixed.length ? ownPrefixed : allHoleLines.filter(h => !h.prefix);
 const otherPrefixed = allHoleLines.filter(h => h.prefix && !holeLines.includes(h)).length;
 if (ownPrefixed.length) console.log(`Using ${ownPrefixed.length} hole lines with ref prefix "${ownPrefixed[0].prefix}"`);
 if (otherPrefixed) console.log(`Ignored ${otherPrefixed} hole lines whose ref names another course`);
@@ -162,7 +175,8 @@ for (const el of elements) {
   } else continue;
   for (const geometry of geoms) {
   const c = el.type === 'relation' ? ringCentroidLL(geometry.coordinates[0]) : centroidLL(el);
-  const best = holeLines.map(h => ({ ref: h.ref, d: dline(c, h.ln) })).sort((a, b) => a.d - b.d)[0];
+  const best = holeLines.map(h => ({ ref: h.ref, nine: nineOf(h), d: dline(c, h.ln) })).sort((a, b) => a.d - b.d)[0];
+  if (flags.nine && best && best.nine !== norm(flags.nine) && best.d <= CAP_M) continue; // another nine's feature
   const hole = best && best.d <= CAP_M ? best.ref : null;
   const holeStr = hole != null ? `hole_${hole}` : 'unassigned';
   const base = `${holeStr}_${ft}`;

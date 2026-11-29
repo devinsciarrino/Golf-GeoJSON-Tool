@@ -13,7 +13,7 @@ export MAPBOX_TOKEN=pk.your_token_here   # required for the map to render
 cd mcp-server && npm install && npm run dev
 
 # Import a course from OSM → live viewer (step 2 of the workflow below)
-node scripts/import-course.mjs "<Course Name>" <course_id> [--cap 60] [--radius 1500] [--no-push]
+node scripts/import-course.mjs "<Course Name>" <course_id> [--cap 60] [--radius 1500] [--no-push] [--nine <name>] [--geocode "<query>"]
 
 # Elevation grids for courses already in data/ (backfill / rebuild / bundle file for the app)
 node scripts/build-elevation.mjs <course_id> [...] | --all  [--upload] [--dry-run] [--out <dir>] [--no-verify]

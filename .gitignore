@@ -1,3 +1,4 @@
 node_modules/
 .env
 osm-export/
+.DS_Store
