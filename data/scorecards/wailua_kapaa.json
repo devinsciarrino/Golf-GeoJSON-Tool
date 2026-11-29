@@ -1,0 +1,26 @@
+{
+  "course_id": "wailua_kapaa",
+  "course_name": "Wailua Golf Course",
+  "tee": "Blue (back)",
+  "source": "County of Kauai official course page (kauai.gov/Government/Departments-Agencies/Parks/Golf) — 18 holes, par 72, 6961 yds (Blue), rating 73.2 / slope 129; cross-checked exact match (par, handicap, every Blue yardage) against golfpass.com",
+  "holes": {
+    "1":  { "par": 5, "handicap": 13, "yardage": 520 },
+    "2":  { "par": 4, "handicap": 1,  "yardage": 456 },
+    "3":  { "par": 3, "handicap": 15, "yardage": 245 },
+    "4":  { "par": 4, "handicap": 3,  "yardage": 451 },
+    "5":  { "par": 4, "handicap": 9,  "yardage": 399 },
+    "6":  { "par": 4, "handicap": 7,  "yardage": 407 },
+    "7":  { "par": 3, "handicap": 17, "yardage": 178 },
+    "8":  { "par": 4, "handicap": 5,  "yardage": 403 },
+    "9":  { "par": 5, "handicap": 11, "yardage": 535 },
+    "10": { "par": 5, "handicap": 6,  "yardage": 521 },
+    "11": { "par": 4, "handicap": 10, "yardage": 370 },
+    "12": { "par": 4, "handicap": 2,  "yardage": 409 },
+    "13": { "par": 5, "handicap": 14, "yardage": 535 },
+    "14": { "par": 3, "handicap": 18, "yardage": 168 },
+    "15": { "par": 4, "handicap": 4,  "yardage": 434 },
+    "16": { "par": 4, "handicap": 8,  "yardage": 363 },
+    "17": { "par": 3, "handicap": 16, "yardage": 173 },
+    "18": { "par": 4, "handicap": 12, "yardage": 394 }
+  }
+}
