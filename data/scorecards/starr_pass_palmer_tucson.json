@@ -1,0 +1,53 @@
+{
+  "course_id": "starr_pass_palmer_tucson",
+  "course_name": "Starr Pass - Palmer",
+  "tee": "Gold (back)",
+  "source": "GolfPass cards Gambler/Pioneer, Palmer/Gambler, Pioneer/Palmer (each nine appears on two cards, identical); Palmer nine: par 34, 3107 yds Gold. handicap odd on both GolfPass cards and 18Birdies; identical.",
+  "holes": {
+    "1": {
+      "par": 3,
+      "handicap": 13,
+      "yardage": 199
+    },
+    "2": {
+      "par": 4,
+      "handicap": 7,
+      "yardage": 413
+    },
+    "3": {
+      "par": 3,
+      "handicap": 17,
+      "yardage": 223
+    },
+    "4": {
+      "par": 4,
+      "handicap": 9,
+      "yardage": 391
+    },
+    "5": {
+      "par": 3,
+      "handicap": 3,
+      "yardage": 194
+    },
+    "6": {
+      "par": 4,
+      "handicap": 1,
+      "yardage": 347
+    },
+    "7": {
+      "par": 4,
+      "handicap": 11,
+      "yardage": 451
+    },
+    "8": {
+      "par": 5,
+      "handicap": 15,
+      "yardage": 556
+    },
+    "9": {
+      "par": 4,
+      "handicap": 5,
+      "yardage": 333
+    }
+  }
+}

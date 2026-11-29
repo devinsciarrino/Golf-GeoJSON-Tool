@@ -1,0 +1,53 @@
+{
+  "course_id": "starr_pass_gambler_tucson",
+  "course_name": "Starr Pass - Gambler",
+  "tee": "Gold (back)",
+  "source": "GolfPass cards Gambler/Pioneer, Palmer/Gambler, Pioneer/Palmer (each nine appears on two cards, identical); Gambler nine: par 36, 3520 yds Gold. 18-hole even handicaps 6,16,4,8,18,10,14,2,12 (same on both GolfPass cards and 18Birdies) converted to 9-hole odd by rank.",
+  "holes": {
+    "1": {
+      "par": 4,
+      "handicap": 5,
+      "yardage": 380
+    },
+    "2": {
+      "par": 4,
+      "handicap": 15,
+      "yardage": 450
+    },
+    "3": {
+      "par": 4,
+      "handicap": 3,
+      "yardage": 450
+    },
+    "4": {
+      "par": 4,
+      "handicap": 7,
+      "yardage": 398
+    },
+    "5": {
+      "par": 5,
+      "handicap": 17,
+      "yardage": 510
+    },
+    "6": {
+      "par": 3,
+      "handicap": 9,
+      "yardage": 204
+    },
+    "7": {
+      "par": 4,
+      "handicap": 13,
+      "yardage": 436
+    },
+    "8": {
+      "par": 3,
+      "handicap": 1,
+      "yardage": 203
+    },
+    "9": {
+      "par": 5,
+      "handicap": 11,
+      "yardage": 489
+    }
+  }
+}

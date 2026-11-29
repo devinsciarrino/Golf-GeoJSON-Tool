@@ -1,0 +1,53 @@
+{
+  "course_id": "starr_pass_pioneer_tucson",
+  "course_name": "Starr Pass - Pioneer",
+  "tee": "Gold (back)",
+  "source": "GolfPass cards Gambler/Pioneer, Palmer/Gambler, Pioneer/Palmer (each nine appears on two cards, identical); Pioneer nine: par 36, 3431 yds Gold. handicap from Gambler/Pioneer card (back nine, already odd). Pioneer/Palmer card's row (14,8,18,10,4,2,12,16,6) is Palmer's order +1, a copy error; hole19's old Coyote card independently gives 5,13,3,7,17,9,15,1,11 (2/7 swapped).",
+  "holes": {
+    "1": {
+      "par": 4,
+      "handicap": 5,
+      "yardage": 436
+    },
+    "2": {
+      "par": 4,
+      "handicap": 15,
+      "yardage": 423
+    },
+    "3": {
+      "par": 5,
+      "handicap": 3,
+      "yardage": 495
+    },
+    "4": {
+      "par": 4,
+      "handicap": 7,
+      "yardage": 435
+    },
+    "5": {
+      "par": 3,
+      "handicap": 17,
+      "yardage": 170
+    },
+    "6": {
+      "par": 4,
+      "handicap": 9,
+      "yardage": 350
+    },
+    "7": {
+      "par": 3,
+      "handicap": 13,
+      "yardage": 198
+    },
+    "8": {
+      "par": 5,
+      "handicap": 1,
+      "yardage": 543
+    },
+    "9": {
+      "par": 4,
+      "handicap": 11,
+      "yardage": 381
+    }
+  }
+}
