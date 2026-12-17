@@ -1,0 +1,98 @@
+{
+  "course_id": "crooked_tree_tucson",
+  "course_name": "Crooked Tree Golf Course",
+  "tee": "Back",
+  "source": "GolfPass, 18Birdies and GolfLink agree on par and Back tee yardage (par 72, 3466+3596=7062); GolfPass and 18Birdies agree on men's handicap (GolfLink lists none). Hole19 shows the same card in meters (6457) with the same handicaps.",
+  "holes": {
+    "1": {
+      "par": 4,
+      "handicap": 4,
+      "yardage": 371
+    },
+    "2": {
+      "par": 3,
+      "handicap": 18,
+      "yardage": 173
+    },
+    "3": {
+      "par": 4,
+      "handicap": 10,
+      "yardage": 376
+    },
+    "4": {
+      "par": 5,
+      "handicap": 8,
+      "yardage": 578
+    },
+    "5": {
+      "par": 4,
+      "handicap": 14,
+      "yardage": 377
+    },
+    "6": {
+      "par": 4,
+      "handicap": 12,
+      "yardage": 485
+    },
+    "7": {
+      "par": 3,
+      "handicap": 16,
+      "yardage": 140
+    },
+    "8": {
+      "par": 5,
+      "handicap": 2,
+      "yardage": 566
+    },
+    "9": {
+      "par": 4,
+      "handicap": 6,
+      "yardage": 400
+    },
+    "10": {
+      "par": 4,
+      "handicap": 9,
+      "yardage": 387
+    },
+    "11": {
+      "par": 5,
+      "handicap": 7,
+      "yardage": 535
+    },
+    "12": {
+      "par": 4,
+      "handicap": 11,
+      "yardage": 366
+    },
+    "13": {
+      "par": 3,
+      "handicap": 15,
+      "yardage": 180
+    },
+    "14": {
+      "par": 4,
+      "handicap": 5,
+      "yardage": 442
+    },
+    "15": {
+      "par": 5,
+      "handicap": 1,
+      "yardage": 597
+    },
+    "16": {
+      "par": 3,
+      "handicap": 17,
+      "yardage": 252
+    },
+    "17": {
+      "par": 4,
+      "handicap": 3,
+      "yardage": 377
+    },
+    "18": {
+      "par": 4,
+      "handicap": 13,
+      "yardage": 460
+    }
+  }
+}
